@@ -1,0 +1,65 @@
+{
+  "_note": "Regular (non-Fabled) Plane of Time drops, from everquest.allakhazam.com raid expedition pages (quest ids 4553-4557, 4560-4564 and 4558-4559). Era data may differ from your server: edit freely. Names are stored as the game shows them; the app strips apostrophes/commas when it starts an auction.",
+  "raids": {
+    "Plane of Time": {
+      "Phase 1 (one item per named)": [
+        "Mask of Conceptual Energy", "Pulsing Emerald Hoop", "Ring of Force", "Smooth Onyx Torque", "Wristguard of Keen Vision"
+      ],
+      "Phase 2 (one item per named)": [
+        "Cloak of Ferocity", "Cudgel of Wrecking", "Drape of the Unending", "Gauntlets of Disruption", "Girdle of Restoration",
+        "Glowing Chains", "Hoop of the Enlightened", "Shield of the Vortex", "Tiny Jade Ring", "Veil of Warmth", "Wand of the Vortex"
+      ],
+      "Phase 3 (named mobs)": [
+        "Cloak of Wishes", "Dagger of Distraction", "Elemental Chain Pant Pattern", "Elemental Greaves Mold",
+        "Elemental Leather Pant Pattern", "Elemental Silk Pant Pattern", "Necklace of Celestial Energy", "Ossein of Limitless Time",
+        "Protective Sleeves", "Time Phased Quintessence", "Time Traveler's Abandoned Notebook"
+      ],
+      "Phase 3: Supernatural Guardian / Avatar of the Elements": [
+        "Earring of Xaoth Kor", "Ethereal Destroyer", "Faceguard of Frenzy", "Fiery Crystal Guard", "Mask of Strategic Insight",
+        "Pauldrons of Purity", "Time Phased Quintessence", "Timeless Coral Greatsword"
+      ],
+      "Phase 4: Terris Thule": [
+        "Armguards of the Brute", "Cape of Endless Torment", "Coif of Flowing Time", "Cudgel of Venomous Hatred",
+        "Earring of Corporeal Essence", "Hammer of Hours", "Orb of Clinging Death", "Talisman of Tainted Energy", "Vanazir, Dreamer's Despair"
+      ],
+      "Phase 4: Saryrn": [
+        "Cap of Flowing Time", "Edge of Eternity", "Girdle of Intense Durability", "Gloves of the Unseen", "Ring of Evasion",
+        "Runewarded Belt", "Shroud of Provocation", "Symbol of the Planemasters", "Time's Antithesis", "Veil of Lost Hopes"
+      ],
+      "Phase 4: Tallon Zek": [
+        "Amulet of Crystal Dreams", "Band of Prismatic Focus", "Bracer of Precision", "Circlet of Flowing Time", "Cloak of the Falling Skies",
+        "Hopebringer", "Mantle of Deadly Precision", "Serpent of Vindication", "Tactician's Shield", "Winged Storm Boots"
+      ],
+      "Phase 4: Vallon Zek": [
+        "Bow of the Tempest", "Cord of Potential", "Earring of Temporal Solstice", "Globe of Mystical Protection", "Hammer of Holy Vengeance",
+        "Helm of Flowing Time", "Shinai of the Ancients", "Shoes of Fleeting Fury", "Temporal Chainmail Sleeves", "Wand of Temporal Power"
+      ],
+      "Phase 5: Cazic Thule": [
+        "Belt of Tidal Energy", "Cloak of Retribution", "Earring of Unseen Horrors", "Greaves of Furious Might", "Mask of Simplicity",
+        "Padded Tigerskin Gloves", "Staff of Transcendence", "Timeless Silk Robe Pattern", "Timestone Adorned Ring",
+        "Wand of Impenetrable Force", "Wristband of Echoed Thoughts", "Zealot's Spiked Bracer"
+      ],
+      "Phase 5: Bertoxxulous": [
+        "Belt of Temporal Bindings", "Boots of Despair", "Celestial Cloak", "Collar of Catastrophe", "Eye of Dreams", "Greatblade of Chaos",
+        "Leggings of Furious Might", "Pulsing Onyx Ring", "Symbol of Ancient Summoning", "Timeless Leather Tunic Pattern",
+        "Timespinner, Blade of the Hunter", "Veil of the Inferno"
+      ],
+      "Phase 5: Rallos Zek": [
+        "Band of Primordial Energy", "Darkblade of the Warlord", "Greatstaff of Power", "Pants of Furious Might", "Pauldrons of Devastation",
+        "Platinum Cloak of War", "Ring of Thunderous Forces", "Sandals of Empowerment", "Shield of Strife", "Timeless Breastplate Mold",
+        "Ton Po's Mystical Pouch", "Visor of the Berserker"
+      ],
+      "Phase 5: Innoruuk": [
+        "Barrier of Freezing Winds", "Bracer of Timeless Rage", "Earring of Celestial Energy", "Girdle of Stability", "Gloves of Airy Mists",
+        "Jagged Timeforged Blade", "Mantle of Pure Spirit", "Necklace of Eternal Visions", "Serrated Dart of Energy", "Shroud of Survival",
+        "Songblade of the Eternal", "Timeless Chain Tunic Pattern"
+      ],
+      "Phase 6: Quarm": [
+        "Bracer of the Inferno", "Cord of Temporal Weavings", "Earring of Influxed Gravity", "Earthen Bracer of Fortitude", "Ethereal Silk Leggings",
+        "Hammer of the Timeweaver", "Prismatic Ring of Resistance", "Shawl of Eternal Forces", "Shroud of Eternity", "Silver Hoop of Speed",
+        "Spool of Woven Time", "Stone of Flowing Time", "Talisman of the Elements", "Timeless Breastplate Mold", "Timeless Chain Tunic Pattern",
+        "Timeless Leather Tunic Pattern", "Timeless Silk Robe Pattern", "Whorl of Unnatural Forces", "Wristband of Icy Vengeance"
+      ]
+    }
+  }
+}
