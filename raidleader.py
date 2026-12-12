@@ -110,14 +110,18 @@ class App:
 
         kf = ttk.LabelFrame(r, text="Plane of Time kills")
         kf.grid(row=5, column=0, sticky="ew", padx=8, pady=(0, 8))
-        self.kill_vars = []
+        ttk.Style().configure("Sent.TCheckbutton", foreground="gray55")
+        self.kill_vars = []          # (BooleanVar, kill arg, Checkbutton)
+        self.kill_sent = set()       # args already sent; cleared per kill when it is unchecked
         for i, (label, arg) in enumerate(KILLS):
             var = tk.BooleanVar()
-            self.kill_vars.append((var, arg))
-            ttk.Checkbutton(kf, text=label, variable=var).grid(row=i // 3, column=i % 3, sticky="w", padx=6, pady=1)
+            btn = ttk.Checkbutton(kf, text=label, variable=var)
+            btn.grid(row=i // 3, column=i % 3, sticky="w", padx=6, pady=1)
+            var.trace_add("write", lambda *_a, v=var, a=arg, b=btn: self.on_kill_toggle(v, a, b))
+            self.kill_vars.append((var, arg, btn))
         kb = ttk.Frame(kf)
         kb.grid(row=(len(KILLS) + 2) // 3, column=0, columnspan=3, sticky="ew", padx=6, pady=6)
-        ttk.Button(kb, text="Clear", command=lambda: [v.set(False) for v, _ in self.kill_vars]).pack(side="left")
+        ttk.Button(kb, text="Clear", command=lambda: [v.set(False) for v, _, _ in self.kill_vars]).pack(side="left")
         ttk.Button(kb, text="Send kills", style="Accent.TButton", command=self.send_kills
                    ).pack(side="right", ipadx=12, ipady=2)
 
@@ -174,20 +178,30 @@ class App:
         self.log(f"Sent: /{cmd}")
         self.qty_var.set("1")
 
+    def on_kill_toggle(self, var, arg, btn):
+        """Unchecking a sent kill re-arms it; sent kills stay checked but greyed."""
+        if not var.get():
+            self.kill_sent.discard(arg)
+        btn.configure(style="Sent.TCheckbutton" if arg in self.kill_sent else "TCheckbutton")
+
     def send_kills(self):
-        picked = [arg for var, arg in self.kill_vars if var.get()]
-        if not picked:
+        checked = [(arg, btn) for var, arg, btn in self.kill_vars if var.get()]
+        if not checked:
             self.log("Tick at least one kill first.")
             return
-        for arg in picked:
+        picked = [(a, b) for a, b in checked if a not in self.kill_sent]
+        if not picked:
+            self.log("Already sent. Uncheck and recheck a kill to send it again.")
+            return
+        for arg, btn in picked:
             cmd = f"rsay .kill {arg}"
             if not self.typer.available:
                 self.log(f"Not sent (EQ typing unavailable): /{cmd}")
                 continue
             self.typer.command(cmd)
             self.log(f"Sent: /{cmd}")
-        for var, _ in self.kill_vars:
-            var.set(False)
+            self.kill_sent.add(arg)
+            btn.configure(style="Sent.TCheckbutton")
 
 
 def main():
