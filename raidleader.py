@@ -13,6 +13,23 @@ import eqtyper
 HERE = os.path.dirname(os.path.abspath(__file__))
 ITEM_STRIP = "',?:!/;`"          # characters the bid bot can't handle in item names
 
+# Plane of Time kill commands: (label shown in the app, argument of '.kill')
+KILLS = [
+    ("On time", "ontime"),
+    ("Phase 1", "p1"),
+    ("Phase 2", "p2"),
+    ("Phase 3", "p3"),
+    ("Tallon Zek", "potime_tallon"),
+    ("Vallon Zek", "potime_vallon"),
+    ("Saryrn", "Dommy_mommy"),
+    ("Terris Thule", "Scary_terry"),
+    ("Bertoxxulous", "bert"),
+    ("Cazic Thule", "ernie"),
+    ("Rallos Zek", "potime_rallos"),
+    ("Innoruuk", "potime_innoruuk"),
+    ("Quarm", "potime_quarm"),
+]
+
 
 def load_json(name: str) -> dict:
     try:
@@ -41,8 +58,8 @@ class App:
     def _build(self):
         r = self.root
         r.title("Raid Leader - Bidding")
-        r.geometry("420x640")
-        r.minsize(360, 480)
+        r.geometry("420x800")
+        r.minsize(360, 600)
         r.columnconfigure(0, weight=1)
         r.rowconfigure(3, weight=1)
 
@@ -91,8 +108,21 @@ class App:
         ttk.Button(ctl, text="Start bid", style="Accent.TButton", command=self.start_bid
                    ).grid(row=1, column=2, columnspan=2, sticky="e", pady=(6, 0), ipadx=12, ipady=4)
 
+        kf = ttk.LabelFrame(r, text="Plane of Time kills")
+        kf.grid(row=5, column=0, sticky="ew", padx=8, pady=(0, 8))
+        self.kill_vars = []
+        for i, (label, arg) in enumerate(KILLS):
+            var = tk.BooleanVar()
+            self.kill_vars.append((var, arg))
+            ttk.Checkbutton(kf, text=label, variable=var).grid(row=i // 3, column=i % 3, sticky="w", padx=6, pady=1)
+        kb = ttk.Frame(kf)
+        kb.grid(row=(len(KILLS) + 2) // 3, column=0, columnspan=3, sticky="ew", padx=6, pady=6)
+        ttk.Button(kb, text="Clear", command=lambda: [v.set(False) for v, _ in self.kill_vars]).pack(side="left")
+        ttk.Button(kb, text="Send kills", style="Accent.TButton", command=self.send_kills
+                   ).pack(side="right", ipadx=12, ipady=2)
+
         self.console = tk.Text(r, height=4, state="disabled", wrap="word")
-        self.console.grid(row=5, column=0, sticky="ew", padx=8, pady=(0, 8))
+        self.console.grid(row=6, column=0, sticky="ew", padx=8, pady=(0, 8))
 
         if self.loot:
             self.raid_var.set(next(iter(self.loot)))
@@ -143,6 +173,21 @@ class App:
         self.typer.command(cmd)
         self.log(f"Sent: /{cmd}")
         self.qty_var.set("1")
+
+    def send_kills(self):
+        picked = [arg for var, arg in self.kill_vars if var.get()]
+        if not picked:
+            self.log("Tick at least one kill first.")
+            return
+        for arg in picked:
+            cmd = f"rsay .kill {arg}"
+            if not self.typer.available:
+                self.log(f"Not sent (EQ typing unavailable): /{cmd}")
+                continue
+            self.typer.command(cmd)
+            self.log(f"Sent: /{cmd}")
+        for var, _ in self.kill_vars:
+            var.set(False)
 
 
 def main():
